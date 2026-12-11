@@ -86,6 +86,13 @@ void printMenu(){
     cout << "\n " << GREEN << "5." << RESET << "Exit\n\n";
 
 }
+//TASK 2
+void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
+    int temp =*a;   // save the value at address 'a' in 'temp' so we dont lose it when overwriting *a
+    *a=*b;    // copy value from address b into address a
+    *b=temp; // put the original *a value from temp into *b
+}
+
 // TASK 3
 
 void merge(int arr[], int left, int mid, int right, int n, Stats &s) 
