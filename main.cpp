@@ -36,8 +36,56 @@ const string ALGO_NAMES[NUM_ALGOS] = {
  "Merge Sort", "Quick Sort", "Heap Sort"
 };
 
+// TASK 1
+void clearScreen(){
+    cout << "\033[2J\033[H"; // clears terminal screen when returned to main menu
+}
 
+// to make sure the user chooses the right range
+int readInt(string prompt, int low, int high){
+    int value;  // num taken from user
 
+    // keeps asking user until they enter a valid num
+    while(true){
+
+        cout << prompt;  // shows "enter choice"
+
+        if(cin >> value && value >= low && value <= high){
+            cin.ignore(10000, '\n'); // removes any extra input from the input buffer
+            return value;
+        }
+
+        // if input is invalid
+        cin.clear() // resets the error state of the input stream
+        cin.ignore() // removes the input from input buffer
+    }
+    // displays error msg
+    cout << RED << "Invalid! Enter " << low << "to" << high << RESET << endl;
+}
+
+// copies source arr into destination arr to prevent next alg to recieve an alr sorted arr
+void copyArray(int *src, int *dest, *int n){ 
+    for(int i = 0; i < n; i++){ // n = num of elements
+        *(dest +  i) = *(src + i); 
+    }
+}
+
+void printBanner(){
+    cout << CYAN << BOLD; // changes text color to cyan
+    cout << " ╔====================================╗ \n";
+    cout << " ║     ALGORITHM VIUSALISER V1.0      ║ \n";
+    cout << " ║         sorting algorithms         ║ \n";
+    cout << " ╚====================================╝ \n" << RESET; // turns of color and bold format
+}
+
+void printMenu(){
+    cout << "\n " << GREEN << "1." << RESET << "Visualise a sorting algorithm";
+    cout << "\n " << GREEN << "2." << RESET << "Compare all 6 algorithms(time + efficiency)";
+    cout << "\n " << GREEN << "3." << RESET << "View saved comparison history";
+    cout << "\n " << GREEN << "4." << RESET << "Change animation speed";
+    cout << "\n " << GREEN << "5." << RESET << "Exit\n\n";
+
+}
 // TASK 3
 
 void merge(int arr[], int left, int mid, int right, int n, Stats &s) 
@@ -105,8 +153,5 @@ void mergeSort(int arr[], int left, int right, int n, Stats &s)  // arr[]: Enter
 
     merge(arr, left, mid, right, n, s); // Calls the mesge function to merge indivitual elements into one ascending or descending order
 }
-//task sss
-void clearScreen(){
-    cout << "\033[2J\033[H"; 
-}
+
 // TASK 4
