@@ -106,4 +106,7 @@ void mergeSort(int arr[], int left, int right, int n, Stats &s)  // arr[]: Enter
     merge(arr, left, mid, right, n, s); // Calls the mesge function to merge indivitual elements into one ascending or descending order
 }
 //task sss
+void clearScreen(){
+    cout << "\033[2J\033[H"; 
+}
 // TASK 4
