@@ -40,5 +40,70 @@ const string ALGO_NAMES[NUM_ALGOS] = {
 
 // TASK 3
 
+void merge(int arr[], int left, int mid, int right, int n, Stats &s) 
+   
+{   /*So, Basically, this function is used to merge the two halves of the array that have been divided by the mergeSort function
+    It takes in the array, the left index, the mid index, the right index, the size of the array, 
+    and a Stats object to keep track of comparisons and swaps.*/
+    
+    
+    
+    
+    int temp[MAX_SIZE];                                             
+    int i = left, j = mid + 1, k = 0;  // i is the index for the left half of the array, j is the index for the right half of the array, and k is the index for the temporary array
+
+
+    while (i <= mid && j <= right) // The loop runs while both parts still have values.
+
+    {
+
+        s.comparisons++; // Increment the comparison counter
+
+
+        if (arr[i] <= arr[j]) // If the value in the left half is less than or equal to the value in the right half, it is added to the temporary array
+
+            temp[k++] = arr[i++];
+
+        else                 // else, the value in the right half is added to the temporary array
+
+            temp[k++] = arr[j++];
+    }
+
+    while (i <= mid)  // copy the remaining elements of the left half, if any
+
+        temp[k++] = arr[i++];
+
+    while (j <= right) // copy the remaining elements of the right half, if any
+
+        temp[k++] = arr[j++];
+
+    for (int x = 0; x < k; x++) // copy the sorted elements back to the original array
+
+    {
+        arr[left + x] = temp[x]; // Copy the sorted elements back to the original array
+
+        s.swaps++;                 // Increment the swap counter
+
+        showStep(arr, n, left + x, -1, s, "Merge Sort");// Show the current step of the sorting process
+
+    }
+}
+
+void mergeSort(int arr[], int left, int right, int n, Stats &s)  // arr[]: Entered by the user, left: index 0 or first element, right: last element, n: SIZE of the array
+
+{
+
+    if (left >= right) //Checks if the array has more than 1 element if not the function returns none
+
+        return;
+
+    int mid = (left + right) / 2; // Divides the array into two parts
+
+    mergeSort(arr, left, mid, n, s);   // Divides the indivitual elements before the midpoint
+
+    mergeSort(arr, mid + 1, right, n, s);// Divides the indivitual elements after the midpoint hence the +1
+
+    merge(arr, left, mid, right, n, s); // Calls the mesge function to merge indivitual elements into one ascending or descending order
+}
 //task sss
 // TASK 4
