@@ -41,4 +41,7 @@ const string ALGO_NAMES[NUM_ALGOS] = {
 // TASK 3
 
 //task sss
+void clearScreen(){
+    cout << "\033[2J\033[H"; 
+}
 // TASK 4
