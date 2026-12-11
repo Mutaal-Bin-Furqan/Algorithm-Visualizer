@@ -155,3 +155,13 @@ void mergeSort(int arr[], int left, int right, int n, Stats &s)  // arr[]: Enter
 }
 
 // TASK 4
+
+// Runs any algorithm by its menu number (SWITCH)
+void runAlgorithm(int choice, int arr[], int n, Stats &s) {
+ switch (choice) {
+ case 1: bubbleSort(arr, n, s); break;
+ case 2: selectionSort(arr, n, s); break;
+ case 3: insertionSort(arr, n, s); break;
+ case 4: mergeSort(arr, 0, n - 1, n, s); break;
+ }
+}
