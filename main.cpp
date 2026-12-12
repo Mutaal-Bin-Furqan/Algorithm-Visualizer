@@ -188,6 +188,7 @@ void mergeSort(int arr[], int left, int right, int n, Stats &s)  // arr[]: Enter
 // TASK 4
 
 // Runs any algorithm by its menu number (SWITCH)
+
 void runAlgorithm(int choice, int arr[], int n, Stats &s) {
  switch (choice) {
  case 1: bubbleSort(arr, n, s); break;
@@ -195,4 +196,33 @@ void runAlgorithm(int choice, int arr[], int n, Stats &s) {
  case 3: insertionSort(arr, n, s); break;
  case 4: mergeSort(arr, 0, n - 1, n, s); break;
  }
+}
+
+// Saves the table to results.txt
+
+void saveResults(double results[][3], int n) {
+ ofstream file("results.txt", ios::app);
+ file << "--- Comparison, array size " << n << " ---\n";
+ for (int a = 0; a < NUM_ALGOS; a++) {                                  // "left" alligns text to the left edge of its field
+ file << left << setw(16) << ALGO_NAMES[a]                              // "setw(16)" If a name is shorter than 16 characters, spaces are added so rows don't shift left or right unevenly
+ << " time(ms): " << fixed << setprecision(3) << results[a][0]          // "fixed" + "setprecision(3)" locks output to 3 decimal places
+ << " comparisons: " << (long)results[a][1]
+ << " swaps: " << (long)results[a][2] << "\n";
+ }
+ file << "\n";
+ cout << GREEN << " Saved to results.txt" << RESET << endl;
+}
+
+// Reads results.txt and prints it
+
+void viewHistory() {
+    ifstream file("results.txt");
+    if (!file) {                 // If file does not exists
+        cout << YELLOW << "\n  No history yet. Run a comparison and save it first." << RESET << endl;
+        return;
+    }
+    cout << "\n";
+    string line;
+    while (getline(file, line, '\n'))        // Treats end of line "\n" as stopping point
+        cout << "  " << line << "\n";
 }
