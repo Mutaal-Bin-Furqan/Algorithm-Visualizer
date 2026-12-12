@@ -88,10 +88,14 @@ void printMenu(){
 }
 //TASK 2
 void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
-    
+
     int temp =*a;   // save the value at address 'a' in 'temp' so we dont lose it when overwriting *a
     *a=*b;    // copy value from address b into address a
     *b=temp; // put the original *a value from temp into *b
+}
+void showStep(int arr[], int n, int a, int b, Stats &s, string title){   // temporary dummy function just so that this file compiles while testing alone
+                                                                         //remove before merging
+    //does nothing while testing
 }
 void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent elements and swaps them if in wrong order
     // pushing the  largest remaining value to the end on every pass
@@ -101,9 +105,9 @@ void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent e
                                   
         for (int j=0; j<n-i-1; j++){   //inner loop scans unsorted adjacent pairs
                                        //'-i' skips already sorted items at the end
-        s.comparisons++                //count one comparison
+        s.comparisons++ ;               //count one comparison
 
-        if (arr[j]> arr[j+i]) {        //if left element is greater than right element, they are out of order
+        if (arr[j]> arr[j+1]) {        //if left element is greater than right element, they are out of order
             swapValues(&arr[j], &arr[j+1]);  // swap the two adjacent elements
 
             s.swaps++;     // count one swap
