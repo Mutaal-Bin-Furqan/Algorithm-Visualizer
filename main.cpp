@@ -93,10 +93,7 @@ void swapValues(int *a, int*b){    //swaps two integers directly in memory using
     *a=*b;    // copy value from address b into address a
     *b=temp; // put the original *a value from temp into *b
 }
-void showStep(int arr[], int n, int a, int b, Stats &s, string title){   // temporary dummy function just so that this file compiles while testing alone
-                                                                         //remove before merging
-    //does nothing while testing
-}
+
 void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent elements and swaps them if in wrong order
     // pushing the  largest remaining value to the end on every pass
 
