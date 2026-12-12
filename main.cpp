@@ -88,9 +88,32 @@ void printMenu(){
 }
 //TASK 2
 void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
+    
     int temp =*a;   // save the value at address 'a' in 'temp' so we dont lose it when overwriting *a
     *a=*b;    // copy value from address b into address a
     *b=temp; // put the original *a value from temp into *b
+}
+void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent elements and swaps them if in wrong order
+    // pushing the  largest remaining value to the end on every pass
+
+    for(int i=0; i<n-1; i++){     //outer loop runs up to (n-1) passes to sort array
+        bool swapped = false;     // tracks if any swap happens in this pass(starts as false)
+                                  
+        for (int j=0; j<n-i-1; j++){   //inner loop scans unsorted adjacent pairs
+                                       //'-i' skips already sorted items at the end
+        s.comparisons++                //count one comparison
+
+        if (arr[j]> arr[j+i]) {        //if left element is greater than right element, they are out of order
+            swapValues(&arr[j], &arr[j+1]);  // swap the two adjacent elements
+
+            s.swaps++;     // count one swap
+            swapped= true;  // record that a swap occured in this pass
+        }
+        showStep (arr, n, j, j+1, s, "Bubble Sort");  // visualize the current step and highlight indices j and j+1
+      }
+      if (!swapped) break;    // if no swaps happened in a pass, the array is already sorted. Stop early
+
+    }
 }
 
 // TASK 3
