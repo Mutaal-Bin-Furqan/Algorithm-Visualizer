@@ -86,6 +86,96 @@ void printMenu(){
     cout << "\n " << GREEN << "5." << RESET << "Exit\n\n";
 
 }
+
+// Draws the array as horizontal bars.
+void drawBars(int arr[], int n, int a, int b, bool done, Stats &s, string title) {
+
+// to remove previous display of bars and show updated one
+clearScreen();
+
+cout << MAGENTA << BOLD << " >> " << title << " <<" << RESET << "\n\n";
+
+// display every element of the array
+for (int i = 0; i < n; i++) {
+
+// setting default color to cyan
+// if array not sorted it will appear cyan
+string color = CYAN;
+
+// if done is true make the bar green (sorting complete)
+if (done) color = GREEN;
+
+// if first element equals a, make it red(active element)
+else if (i == a) color = RED;
+
+// second positon, yellow (partner element)
+else if (i == b) color = YELLOW;
+
+// set(2), reserves 2 spaces for index so the numbs can line up
+cout << GRAY << " [" << setw(2) << i << "] " << RESET << color;
+
+// printing bars acc to value, bigger element, bigger block
+for (int k = 0; k < arr[i]; k++) cout << "█";
+cout << RESET << " " << arr[i] << "\n";
+}
+
+// tells user what each color means
+cout << "\n " << RED << "■" << RESET << " active "
+<< YELLOW << "■" << RESET << " partner "
+<< GREEN << "■" << RESET << " sorted\n";
+
+//shows number of comparisons and swaps made
+cout << " Comparisons: " << BOLD << s.comparisons << RESET
+<< " Swaps/Moves: " << BOLD << s.swaps << RESET << endl;
+}
+
+
+// we need to pause b/w the sorting steps so user can see bars changing
+void sleepMs(int ms) {
+
+// checks whether the program is being complied on windows
+#ifdef _WIN32
+    Sleep(ms); // if windows, uses ms to pause
+#else
+    usleep(ms * 1000);  // else uses microseconds if not windows
+#endif //  end of ifdef
+}
+
+// Every sorting function calls this after each step
+// uses setspeed delay during animation 
+void showStep(int arr[], int n, int a, int b, Stats &s, string title) {
+    
+    // checks whether animation is enabled
+    if (!showSteps) return;   // silent mode(running sorting alg w/o showing )
+    
+    // display array as colored bars
+    drawBars(arr, n, a, b, false, s, title);
+
+    // func to pause the program(speed selected by user)
+    sleepMs(delayMs);         
+}
+
+
+// displays the final sorted array
+void showFinal(int arr[], int n, Stats &s, string title) {
+
+// displays final bars, no such index as -1 so i == a false(no highlighting as yellow or red)
+drawBars(arr, n, -1, -1, true, s, title + " - DONE!");
+}
+
+// letting the user choose animation speed
+void setSpeed() {
+cout << "\n 1. Slow 2. Medium 3. Fast\n";
+
+// calls read int func with range 1 to 3
+int c = readInt(" Speed: ", 1, 3);
+switch (c) {
+case 1: delayMs = 800; break;
+case 2: delayMs = 400; break;
+case 3: delayMs = 100; break;
+}
+cout << GREEN << " Speed updated!" << RESET << endl;
+}
 //TASK 2
 void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
 
