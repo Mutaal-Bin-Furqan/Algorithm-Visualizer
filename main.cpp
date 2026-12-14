@@ -176,6 +176,34 @@ case 3: delayMs = 100; break;
 }
 cout << GREEN << " Speed updated!" << RESET << endl;
 }
+
+void getArray(int arr[], int &n) {
+
+// gives 2 options to user
+cout << "\n 1. Random array\n 2. Type my own numbers\n";
+
+// takes input from user with a proper range
+int choice = readInt(" Choice: ", 1, 2);
+
+// asks user how many elements they want in array
+n = readInt(" How many elements (2-20)? ", 2, VISUAL_LIMIT);
+
+// if user selects choice 1, program generates random numbers
+if (choice == 1) {
+
+// runs for every element in the array
+for (int i = 0; i < n; i++)
+
+// rand = generates randm num, %46 = remainder 0 to 45, +5 = shifts range to 5 to 50
+arr[i] = rand() % 46 + 5; 
+}
+
+// if user wants to enter their own numbers
+else {
+for (int i = 0; i < n; i++)
+arr[i] = readInt(" Enter number (1-50): ", 1, 50);
+}
+}
 //TASK 2
 void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
 
