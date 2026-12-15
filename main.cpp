@@ -235,6 +235,27 @@ void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent e
     }
 }
 
+void selectionSort(int arr[], int n, Stats &s){    //finds smallest remaining value in unsorted part and moves it to front index
+
+    for(int i=0; i<n-1; i++){    //index 'i' is the target position to fill next
+        int minIndex = i;        //start by assuming index 'i'  holds the smallest value
+
+        for(int j= i+1; j<n; j++){        //scan remaining elements to the right of 'i'
+            s.comparisons++;              //count one comparison
+
+            if (arr[j] < arr[minIndex]) minIndex = j;        //update minIndex if a smaller value is found at 'j'
+            showStep (arr, n, i, minIndex,s, "Selection Sort");     //visualize current scan index 'j' and smallest found so far
+        }
+
+        if (minIndex != i){            //swap only if a smaller value was found past index 'i'
+            swapValues(&arr[i], &arr[minIndex]);         //move smallest value to index i using pointers
+            s.swaps++;        //count swap
+
+            showStep(arr, n, i, minIndex, s, "Selection Sort");    //show swap step between 'i' and 'minIndex'
+        }
+    }
+}
+
 // TASK 3
 
 void merge(int arr[], int left, int mid, int right, int n, Stats &s) 
