@@ -316,3 +316,46 @@ void viewHistory() {
     while (getline(file, line, '\n'))        // Treats end of line "\n" as stopping point
         cout << "  " << line << "\n";
 }
+
+// Comparison of All
+
+void compareAll() {
+ static int original[MAX_SIZE];     // static does same work as const, but inside the function (creates it globally)
+ static int work[MAX_SIZE];
+ int n = readInt("\n Array size for the test (10-5000): ", 10, MAX_SIZE);     // asks you how many random numbers to put in the test array, forces your answer to be a valid integer between 10 and MAX_SIZE, and saves that count in n
+ for (int i = 0; i < n; i++) original[i] = rand() % 10000;
+
+    double results[NUM_ALGOS][3];   // 2D ARRAY: 4 rows x 3 columns
+    showSteps = false;              // no animation (to get precise time)
+    cout << "\n  Running";
+    for (int a = 0; a < NUM_ALGOS; a++) {
+        copyArray(original, work, n);   // fresh unsorted copy
+        Stats s = {0, 0};
+        auto start = chrono::high_resolution_clock::now();
+        runAlgorithm(a + 1, work, n, s);                                        // runs specific algorithm
+        auto end = chrono::high_resolution_clock::now();
+        results[a][0] = chrono::duration<double, milli>(end - start).count();   // counts time
+        results[a][1] = s.comparisons;
+        results[a][2] = s.swaps;
+    }
+    showSteps = true;
+
+    int fastest = 0;                // find the fastest
+    for (int a = 1; a < NUM_ALGOS; a++)
+        if (results[a][0] < results[fastest][0]) fastest = a;
+
+    cout << "\n\n  " << BOLD << left << setw(16) << "Algorithm" << right
+         << setw(12) << "Time (ms)" << setw(14) << "Comparisons" << setw(10) << "Swaps"
+         << RESET << "\n  " << string(52, '-') << "\n";
+    for (int a = 0; a < NUM_ALGOS; a++) {
+        cout << "  " << (a == fastest ? GREEN : "") << left << setw(16) << ALGO_NAMES[a] << right
+             << setw(12) << fixed << setprecision(3) << results[a][0]
+             << setw(14) << (long)results[a][1]
+             << setw(10) << (long)results[a][2]
+             << (a == fastest ? "  <- fastest" : "") << RESET << "\n";
+    }
+
+    cout << "\n  Save this table to results.txt? (1 = yes, 2 = no)\n";           // asks user if he wants to save or not
+    if (readInt("  Choice: ", 1, 2) == 1)
+        saveResults(results, n);
+}
