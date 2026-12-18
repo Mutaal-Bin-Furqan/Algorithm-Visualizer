@@ -432,3 +432,69 @@ void compareAll() {
     if (readInt("  Choice: ", 1, 2) == 1)
         saveResults(results, n);
 }
+// TASK 1 continued
+// Option 1 // created to visualise diff kinds of sorting
+void visualise() {
+cout << "\n";
+
+// displaying names of the sorting
+for (int i = 0; i < 4; i++)
+cout << " " << (i + 1) << ". " << ALGO_NAMES[i] << "\n";
+
+// gets user algorithm choice
+int algo = readInt("\n Choose algorithm (1-4): ", 1, 4);
+
+// shared visual limit = 20, arr[20], stores 20 numbs for sorting
+int arr[VISUAL_LIMIT];
+int n;
+// get arr from user and n stores elements
+getArray(arr, n); 
+
+// to make comparison and swaps equal to zero
+Stats s = {0, 0};
+
+// enables animation(option 1, user wants to see it)
+showSteps = true;
+
+// calls runalgorithm (algo = option selected by user for sorting )
+runAlgorithm(algo, arr, n, s);
+
+// displays final result
+// algo -1 bcz arr position starts at 0 where as user selects options 1 - 4
+showFinal(arr, n, s, ALGO_NAMES[algo - 1]);
+}
+int main() {
+
+// time(0) gets the curent time and generates new set of num each time
+srand(time(0));  
+
+// compile the program if running on windows
+#ifdef _WIN32
+
+// changes windows terminal code to show block characters clearly
+system("chcp 65001 > nul"); 
+
+// allows window to display colors used in our program
+system("");
+// end of windows only code
+#endif
+
+// runs until Exit
+while (true) { 
+clearScreen();
+printBanner();
+printMenu();
+int choice = readInt(" Enter choice: ", 1, 5);
+switch (choice) {
+case 1: visualise(); break;
+case 2: compareAll(); break;
+case 3: viewHistory(); break;
+case 4: setSpeed(); break;
+case 5:
+cout << CYAN << "\n Thanks for using Algorithm Visualiser!\n" << RESET;
+return 0;
+}
+cout << "\n Press Enter to return to the menu...";
+cin.get();
+}
+}
