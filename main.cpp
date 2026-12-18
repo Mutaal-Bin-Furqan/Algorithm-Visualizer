@@ -255,6 +255,30 @@ void selectionSort(int arr[], int n, Stats &s){    //finds smallest remaining va
         }
     }
 }
+void insertionSort(int arr[], int n, Stats &s) {          //inserts each element into its proper spot on the sorted left side.
+
+    for (int i = 1; i < n; i++) {                         // start at index 1 as index 0 is already sorted
+        int key = arr[i];                                 // value to insert into the left side
+        int j = i - 1;                                    // index immediately left of key
+                                   
+        while (j >= 0) {                                  // Shift elements right while 'j' stays inside the array
+            s.comparisons++;                              // Count comparison
+
+            if (arr[j] > key) {                           // is left value bigger than key?
+                arr[j + 1] = arr[j];                      // shift value right by 1 index
+                s.swaps++;                                // Count shift in swaps
+
+                showStep(arr, n, j, j + 1, s, "Insertion Sort"); // Show shift step between j and j+1
+                j--;                                      // move left to check next value
+
+            } else {                                      // Found right spot   //left value is not larger than 'key'
+                break;                                    // exit the shift loop
+            }
+        }
+        arr[j + 1] = key;                                 // Insert key at open index after shifted values
+        showStep(arr, n, j + 1, -1, s, "Insertion Sort"); // Show final placement (-1 = no second highlight)
+    }
+}
 
 // TASK 3
 
