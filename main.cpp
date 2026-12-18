@@ -176,6 +176,34 @@ case 3: delayMs = 100; break;
 }
 cout << GREEN << " Speed updated!" << RESET << endl;
 }
+
+void getArray(int arr[], int &n) {
+
+// gives 2 options to user
+cout << "\n 1. Random array\n 2. Type my own numbers\n";
+
+// takes input from user with a proper range
+int choice = readInt(" Choice: ", 1, 2);
+
+// asks user how many elements they want in array
+n = readInt(" How many elements (2-20)? ", 2, VISUAL_LIMIT);
+
+// if user selects choice 1, program generates random numbers
+if (choice == 1) {
+
+// runs for every element in the array
+for (int i = 0; i < n; i++)
+
+// rand = generates randm num, %46 = remainder 0 to 45, +5 = shifts range to 5 to 50
+arr[i] = rand() % 46 + 5; 
+}
+
+// if user wants to enter their own numbers
+else {
+for (int i = 0; i < n; i++)
+arr[i] = readInt(" Enter number (1-50): ", 1, 50);
+}
+}
 //TASK 2
 void swapValues(int *a, int*b){    //swaps two integers directly in memory using their pointers so changes stay permanent.
 
@@ -204,6 +232,51 @@ void bubbleSort (int arr[], int n, Stats &s){   //bubble sort chcecks adjacent e
       }
       if (!swapped) break;    // if no swaps happened in a pass, the array is already sorted. Stop early
 
+    }
+}
+
+void selectionSort(int arr[], int n, Stats &s){    //finds smallest remaining value in unsorted part and moves it to front index
+
+    for(int i=0; i<n-1; i++){    //index 'i' is the target position to fill next
+        int minIndex = i;        //start by assuming index 'i'  holds the smallest value
+
+        for(int j= i+1; j<n; j++){        //scan remaining elements to the right of 'i'
+            s.comparisons++;              //count one comparison
+
+            if (arr[j] < arr[minIndex]) minIndex = j;        //update minIndex if a smaller value is found at 'j'
+            showStep (arr, n, i, minIndex,s, "Selection Sort");     //visualize current scan index 'j' and smallest found so far
+        }
+
+        if (minIndex != i){            //swap only if a smaller value was found past index 'i'
+            swapValues(&arr[i], &arr[minIndex]);         //move smallest value to index i using pointers
+            s.swaps++;        //count swap
+
+            showStep(arr, n, i, minIndex, s, "Selection Sort");    //show swap step between 'i' and 'minIndex'
+        }
+    }
+}
+void insertionSort(int arr[], int n, Stats &s) {          //inserts each element into its proper spot on the sorted left side.
+
+    for (int i = 1; i < n; i++) {                         // start at index 1 as index 0 is already sorted
+        int key = arr[i];                                 // value to insert into the left side
+        int j = i - 1;                                    // index immediately left of key
+                                   
+        while (j >= 0) {                                  // Shift elements right while 'j' stays inside the array
+            s.comparisons++;                              // Count comparison
+
+            if (arr[j] > key) {                           // is left value bigger than key?
+                arr[j + 1] = arr[j];                      // shift value right by 1 index
+                s.swaps++;                                // Count shift in swaps
+
+                showStep(arr, n, j, j + 1, s, "Insertion Sort"); // Show shift step between j and j+1
+                j--;                                      // move left to check next value
+
+            } else {                                      // Found right spot   //left value is not larger than 'key'
+                break;                                    // exit the shift loop
+            }
+        }
+        arr[j + 1] = key;                                 // Insert key at open index after shifted values
+        showStep(arr, n, j + 1, -1, s, "Insertion Sort"); // Show final placement (-1 = no second highlight)
     }
 }
 
