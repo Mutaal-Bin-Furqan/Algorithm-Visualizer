@@ -17,7 +17,7 @@ using namespace std;
 
 const int MAX_SIZE = 5000;     // Biggest Array the Program will ever Handle
 const int VISUAL_LIMIT = 20;   // Biggest Array the Program can Draw
-const int NUM_ALGOS = 6;       // Number of Sorting Algorithms
+const int NUM_ALGOS = 4;       // Number of Sorting Algorithms
 
 struct Stats {                 // Stats is a struct (custom data type) that stores the Performance Counters of a Sorting Algorithm
     long comparisons;
@@ -33,7 +33,7 @@ const string RESET = "\033[0m", RED = "\033[91m", GREEN = "\033[92m",   // Color
 
 const string ALGO_NAMES[NUM_ALGOS] = {
  "Bubble Sort", "Selection Sort", "Insertion Sort",
- "Merge Sort", "Quick Sort", "Heap Sort"
+ "Merge Sort"
 };
 
 // TASK 1
@@ -56,15 +56,15 @@ int readInt(string prompt, int low, int high){
         }
 
         // if input is invalid
-        cin.clear() // resets the error state of the input stream
-        cin.ignore() // removes the input from input buffer
+        cin.clear(); // resets the error state of the input stream
+        cin.ignore(); // removes the input from input buffer
     }
     // displays error msg
     cout << RED << "Invalid! Enter " << low << "to" << high << RESET << endl;
 }
 
 // copies source arr into destination arr to prevent next alg to recieve an alr sorted arr
-void copyArray(int *src, int *dest, *int n){ 
+void copyArray(int *src, int *dest, int n){ 
     for(int i = 0; i < n; i++){ // n = num of elements
         *(dest +  i) = *(src + i); 
     }
@@ -73,14 +73,14 @@ void copyArray(int *src, int *dest, *int n){
 void printBanner(){
     cout << CYAN << BOLD; // changes text color to cyan
     cout << " ╔====================================╗ \n";
-    cout << " ║     ALGORITHM VIUSALISER V1.0      ║ \n";
+    cout << " ║        ALGORITHM VIUSALISER        ║ \n";
     cout << " ║         sorting algorithms         ║ \n";
     cout << " ╚====================================╝ \n" << RESET; // turns of color and bold format
 }
 
 void printMenu(){
     cout << "\n " << GREEN << "1." << RESET << "Visualise a sorting algorithm";
-    cout << "\n " << GREEN << "2." << RESET << "Compare all 6 algorithms(time + efficiency)";
+    cout << "\n " << GREEN << "2." << RESET << "Compare all 6 algorithms";
     cout << "\n " << GREEN << "3." << RESET << "View saved comparison history";
     cout << "\n " << GREEN << "4." << RESET << "Change animation speed";
     cout << "\n " << GREEN << "5." << RESET << "Exit\n\n";
@@ -400,14 +400,20 @@ void compareAll() {
 
     double results[NUM_ALGOS][3];   // 2D ARRAY: 4 rows x 3 columns
     showSteps = false;              // no animation (to get precise time)
-    cout << "\n  Running";
-    for (int a = 0; a < NUM_ALGOS; a++) {
-        copyArray(original, work, n);   // fresh unsorted copy
+        for (int a = 0; a < NUM_ALGOS; a++) {
+        int reps = (n < 500) ? 1000 : 1;    // tiny arrays sort too fast to time once, so repeat and average
+        double totalMs = 0;
         Stats s = {0, 0};
-        auto start = chrono::high_resolution_clock::now();
-        runAlgorithm(a + 1, work, n, s);                                        // runs specific algorithm
-        auto end = chrono::high_resolution_clock::now();
-        results[a][0] = chrono::duration<double, milli>(end - start).count();   // counts time
+        for (int r = 0; r < reps; r++) {
+            copyArray(original, work, n);   // fresh unsorted copy every run
+            s.comparisons = 0;              // reset counters so they describe ONE run
+            s.swaps = 0;
+            auto start = chrono::steady_clock::now();   // steady_clock = high precision timer
+            runAlgorithm(a + 1, work, n, s);            // runs specific algorithm
+            auto end = chrono::steady_clock::now();
+            totalMs += chrono::duration<double, milli>(end - start).count();   // add this run's time
+        }
+        results[a][0] = totalMs / reps;     // average time of one run
         results[a][1] = s.comparisons;
         results[a][2] = s.swaps;
     }
