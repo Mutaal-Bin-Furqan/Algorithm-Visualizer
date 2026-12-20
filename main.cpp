@@ -80,7 +80,7 @@ void printBanner(){
 
 void printMenu(){
     cout << "\n " << GREEN << "1." << RESET << "Visualise a sorting algorithm";
-    cout << "\n " << GREEN << "2." << RESET << "Compare all 6 algorithms";
+    cout << "\n " << GREEN << "2." << RESET << "Compare all 4 algorithms";
     cout << "\n " << GREEN << "3." << RESET << "View saved comparison history";
     cout << "\n " << GREEN << "4." << RESET << "Change animation speed";
     cout << "\n " << GREEN << "5." << RESET << "Exit\n\n";
